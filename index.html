@@ -1,0 +1,30 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Home</title>
+    <link rel="stylesheet" href="css/styles.css">    
+</head>
+
+<body>
+    <main class="login-panel message-box">
+        <h1 id="welcome-message">Welcome</h1>
+        <p><a href="/private">Proceed to Admin</a></p>
+        <p><a href="/logout">Log Out</a></p>
+    </main>
+
+    <script>
+        fetch('/user')
+            .then((response) => {
+                if (!response.ok) { throw new Error('Unable to load user'); }
+                return response.json();
+            })
+            .then(({ user }) => {
+                document.getElementById('welcome-message').textContent = `Welcome, ${user.username}!`;
+            })
+            .catch((error) => {
+                document.getElementById('welcome-message').textContent = error.message;
+            });
+    </script>
+</body>
+</html>

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Login</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <main class="login-panel">
+      <form action="/login" method="post">
+        <div class="title">
+            <h1>Login</h1>
+        </div>
+        <div class="field">
+            <label for="username">Username</label>
+            <input id="username" type="text" name="username" autocomplete="username" required>
+        </div>
+        <div class="field">
+            <label for="password">Password</label>
+            <input id="password" type="password" name="password" autocomplete="current-password" required>
+        </div>
+        <button class="submit-btn" type="submit">Sign in</button>
+        <p id="error-message" role="alert" aria-live="polite"></p>
+      </form>
+    </main>
+    <script>
+        const urlParams = new URLSearchParams(window.location.search);
+        const info = urlParams.get('info');
+        if (info) {
+            const errorMessage = document.getElementById('error-message');
+            errorMessage.innerText = info;
+        }
+    </script>
+</body>
+</html>
