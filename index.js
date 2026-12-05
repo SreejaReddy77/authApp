@@ -20,7 +20,8 @@ const bodyParser = require('body-parser');
 const expressSession = require('express-session')({
     secret: 'ss',
     resave: false,
-    saveUninitialized: false
+    saveUninitialized: false,
+    cookie: { secure: false, maxAge: 60000 } // 1 hour
     });
 
 app.use(bodyParser.json());    
